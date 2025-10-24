@@ -1,0 +1,86 @@
+/* Custom Styles for TourismGIS */
+
+/* Main colors: Blue (#2563EB) and Light Gray (#F9FAFB) */
+
+/* Hero Background - using placeholder image or gradient */
+.hero-bg {
+  background: linear-gradient(rgba(37, 99, 235, 0.7), rgba(37, 99, 235, 0.7)), url('https://via.placeholder.com/1920x600/2563EB/FFFFFF?text=Indonesia+Tourism') no-repeat center center;
+  background-size: cover;
+}
+
+/* Responsive Sidebar */
+#sidebar {
+  transition: all 0.3s ease;
+}
+
+/* On small screens, sidebar is hidden */
+@media (max-width: 768px) {
+  #sidebar {
+    display: none;
+  }
+}
+
+/* Map fills right area without overflow */
+#map {
+  height: 500px; /* Fixed height for map */
+  min-height: 400px;
+}
+
+/* Soft hover effect on tourism list */
+#tourism-list li {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #F9FAFB; /* Light gray */
+  border: 1px solid #E5E7EB;
+}
+
+#tourism-list li:hover {
+  background-color: #DBEAFE; /* Light blue for hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal with fade-in effect and soft shadow */
+#modal {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#modal .bg-white {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Additional responsiveness */
+@media (min-width: 769px) {
+  #map {
+    height: 600px; /* Larger height on desktop */
+  }
+}
+
+/* Ensure no overflow on map container */
+#map-section .flex {
+  overflow: hidden;
+}
+
+/* Styling for search input */
+#search {
+  transition: border-color 0.3s ease;
+}
+
+#search:focus {
+  border-color: #2563EB; /* Main blue */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}

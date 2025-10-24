@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map-Based Tourism Information System</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white py-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center px-4">
+      <h1 class="text-2xl font-bold">TourismGIS</h1>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-yellow-300">Home</a>
+        <a href="#map" class="hover:text-yellow-300">Map</a>
+        <a href="#about" class="hover:text-yellow-300">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="text-center py-16 bg-cover bg-center hero-bg">
+    <h2 class="text-4xl font-bold text-white mb-4 drop-shadow-lg">Explore Indonesian Tourism</h2>
+    <p class="text-lg text-white mb-6 drop-shadow">Discover the best destinations with an interactive map!</p>
+    <a href="#map" class="bg-yellow-400 text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition">View Tourism Map</a>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map-section" class="py-10">
+    <div class="container mx-auto px-4">
+      <h3 class="text-2xl font-bold mb-4 text-center">🗺️ Tourism Location Map</h3>
+      <div class="flex flex-col md:flex-row gap-4">
+        <!-- Sidebar -->
+        <div id="sidebar" class="w-full md:w-1/4 bg-white rounded-lg shadow-lg p-4">
+          <h4 class="text-lg font-semibold mb-4">List of Tourist Places</h4>
+          <input type="text" id="search" placeholder="Search tourist places..." class="w-full p-2 border border-gray-300 rounded mb-4">
+          <ul id="tourism-list" class="space-y-2">
+            <!-- Daftar tempat akan diisi oleh JavaScript -->
+          </ul>
+        </div>
+        <!-- Map -->
+        <div id="map" class="w-full md:w-3/4 h-96 md:h-auto rounded-lg shadow-lg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-12 bg-white">
+    <div class="container mx-auto text-center px-4">
+      <h3 class="text-2xl font-bold mb-4">About the Application</h3>
+      <p class="text-gray-700 max-w-2xl mx-auto">
+        This Map-Based Tourism Information System helps tourists find popular tourist locations
+        with complete information and the best routes using an interactive map.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-700 text-white text-center py-4 mt-10">
+    <p>© 2025 TourismGIS | Developed by Blue Fox</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Modal Container -->
+  <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6">
+      <h3 id="modal-title" class="text-xl font-bold mb-4"></h3>
+      <img id="modal-image" src="" alt="" class="w-full h-48 object-cover rounded mb-4">
+      <p id="modal-description" class="text-gray-700 mb-4"></p>
+      <p id="modal-hours" class="text-gray-600 mb-4"></p>
+      <div class="flex justify-between">
+        <button id="close-modal" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Close</button>
+        <a id="route-link" href="#" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">View Route</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
